@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKECHERS | Oyoq kiyimlar do'koni</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --surface: #ffffff;
+            --navy: #0b1f3a;
+            --blue: #0066cc;
+            --blue-hover: #0052a3;
+            --accent: #ff5a1f;
+            --text: #111827;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 14px;
+            --shadow: 0 10px 25px rgba(11, 31, 58, 0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+        img { display: block; max-width: 100%; }
+        button, input, select { font-family: inherit; }
+        button { cursor: pointer; border: none; background: none; }
+        a { text-decoration: none; color: inherit; }
+
+        .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header */
+        header {
+            background: var(--navy);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+        .header-inner {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #fff;
+        }
+        .logo span { color: var(--accent); }
+        .search-box {
+            flex: 1;
+            max-width: 440px;
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 999px;
+            padding: 8px 16px;
+            gap: 10px;
+        }
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        .search-box input::placeholder { color: rgba(255,255,255,0.65); }
+        .cart-btn {
+            background: var(--blue);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .cart-btn:hover { background: var(--blue-hover); }
+        .cart-badge {
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            min-width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, #123663 100%);
+            color: #fff;
+            padding: 56px 0;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .eyebrow {
+            display: inline-block;
+            background: rgba(255,90,31,0.18);
+            color: #ffb199;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 4.2vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+        .hero p {
+            color: rgba(255,255,255,0.82);
+            font-size: 1.05rem;
+            margin-bottom: 26px;
+            max-width: 500px;
+        }
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+        .hero-cta:hover { transform: translateY(-2px); opacity: 0.92; }
+        .hero-img-wrap {
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.28);
+        }
+        .hero-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Filters */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 36px 0 24px;
+        }
+        .filter-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tab-btn {
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--navy);
+            border: 1.5px solid var(--border);
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--navy);
+            color: #fff;
+            border-color: var(--navy);
+        }
+        .sort-select {
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            font-weight: 600;
+            color: var(--navy);
+            outline: none;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            padding-bottom: 64px;
+        }
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: 0.25s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        .card-media {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background: #e9eff7;
+            overflow: hidden;
+        }
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+        .card:hover .card-media img { transform: scale(1.06); }
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--navy);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+        .card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .card-cat {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--blue);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .sizes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .size-btn {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            transition: 0.15s;
+        }
+        .size-btn.active {
+            background: var(--blue);
+            color: #fff;
+            border-color: var(--blue);
+        }
+        .card-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 12px;
+            border-top: 1px solid var(--bg);
+        }
+        .price {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+        .add-btn {
+            background: var(--navy);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .add-btn:hover { background: var(--blue); }
+
+        /* Cart Drawer */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 31, 58, 0.5);
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.25s;
+        }
+        .overlay.open { opacity: 1; visibility: visible; }
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: #fff;
+            z-index: 210;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: 0.28s ease;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.18);
+        }
+        .cart-drawer.open { transform: translateX(0); }
+        .cart-head {
+            padding: 20px;
+            background: var(--navy);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .cart-head button { color: #fff; font-size: 1.25rem; }
+        .cart-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .cart-item {
+            display: grid;
+            grid-template-columns: 72px 1fr;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        .cart-item img {
+            width: 72px;
+            height: 72px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .cart-item h4 { font-size: 0.92rem; margin-bottom: 2px; }
+        .cart-item p { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+        .qty-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .qty-ctrl {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .qty-ctrl button { width: 28px; height: 26px; font-weight: 700; }
+        .qty-ctrl span { padding: 0 10px; font-size: 0.85rem; font-weight: 600; }
+        .cart-foot {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+        .checkout-btn {
+            width: 100%;
+            background: var(--accent);
+            color: #fff;
+            padding: 13px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .checkout-btn:hover { opacity: 0.92; }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--navy);
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s;
+            z-index: 300;
+            box-shadow: var(--shadow);
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.75);
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1024px) {
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .search-box { display: none; }
+        }
+        @media (max-width: 500px) {
+            .products-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">SKECHERS<span>.</span></a>
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Model nomini qidiring...">
+            </div>
+            <button class="cart-btn" id="openCartBtn">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>Savatcha</span>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="eyebrow">Yangi Kolleksiya 2026</span>
+                <h1>Har bir qadamda yengillik va qulaylik.</h1>
+                <p>Zamonaviy dizayn va maksimal yumshoqlikni birlashtirgan krossovkalar. O'zingizga mos o'lchamni tanlang va bir zumda buyurtma bering.</p>
+                <a href="#catalog" class="hero-cta">
+                    Katalogni ko'rish <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="hero-img-wrap">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80" alt="Skechers sport krossovkasi">
+            </div>
+        </div>
+    </section>
+
+    <main class="container" id="catalog">
+        <div class="toolbar">
+            <div class="filter-tabs" id="filterTabs">
+                <button class="tab-btn active" data-cat="all">Barchasi</button>
+                <button class="tab-btn" data-cat="erkaklar">Erkaklar</button>
+                <button class="tab-btn" data-cat="ayollar">Ayollar</button>
+                <button class="tab-btn" data-cat="sport">Sport</button>
+            </div>
+            <select id="sortSelect" class="sort-select">
+                <option value="default">Tavsiya etilgan</option>
+                <option value="asc">Narx: arzondan qimmatga</option>
+                <option value="desc">Narx: qimmatdan arzonga</option>
+            </select>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SKECHERS Uzbekistan. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <div class="overlay" id="overlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-head">
+            <h3>Savatcha</h3>
+            <button id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cartBody"></div>
+        <div class="cart-foot">
+            <div class="total-row">
+                <span>Jami:</span>
+                <span id="cartTotal">0 so'm</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Buyurtma berish</button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Skechers Uno - Stand on Air",
+                category: "ayollar",
+                badge: "Bestseller",
+                price: 950000,
+                sizes: [36, 37, 38, 39, 40],
+                img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 2,
+                name: "Skechers GO Walk 7",
+                category: "erkaklar",
+                badge: "Yangi",
+                price: 1180000,
+                sizes: [40, 41, 42, 43, 44],
+                img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 3,
+                name: "Skechers D'Lites Classic",
+                category: "ayollar",
+                badge: "Klassika",
+                price: 1050000,
+                sizes: [36, 37, 38, 39],
+                img: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 4,
+                name: "Skechers Max Cushioning",
+                category: "sport",
+                badge: "Sport",
+                price: 1350000,
+                sizes: [40, 41, 42, 43, 44],
+                img: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 5,
+                name: "Skechers Glide-Step Pro",
+                category: "sport",
+                badge: "Trend",
+                price: 1120000,
+                sizes: [39, 40, 41, 42, 43],
+                img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 6,
+                name: "Skechers Arch Fit 2.0",
+                category: "erkaklar",
+                badge: "Ortopedik",
+                price: 1290000,
+                sizes: [40, 41, 42, 43, 44],
+                img: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 7,
+                name: "Skechers Summits Lite",
+                category: "ayollar",
+                badge: "Yengil",
+                price: 820000,
+                sizes: [36, 37, 38, 39, 40],
+                img: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 8,
+                name: "Skechers Solar Fuse",
+                category: "erkaklar",
+                badge: "Kundalik",
+                price: 890000,
+                sizes: [40, 41, 42, 43],
+                img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let sortMode = 'default';
+        let selectedSizes = {};
+        let cart = JSON.parse(localStorage.getItem('skechers_cart') || '[]');
+
+        const productsGrid = document.getElementById('productsGrid');
+        const cartBadge = document.getElementById('cartBadge');
+        const cartBody = document.getElementById('cartBody');
+        const cartTotal = document.getElementById('cartTotal');
+        const overlay = document.getElementById('overlay');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const toast = document.getElementById('toast');
+
+        const formatPrice = n => n.toLocaleString('ru-RU').replace(/,/g, ' ') + " so'm";
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function saveCart() {
+            localStorage.setItem('skechers_cart', JSON.stringify(cart));
+        }
+
+        function renderProducts() {
+            let list = PRODUCTS.filter(p => {
+                const matchCat = activeCategory === 'all' || p.category === activeCategory;
+                const matchQ = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchQ;
+            });
+
+            if (sortMode === 'asc') list.sort((a, b) => a.price - b.price);
+            if (sortMode === 'desc') list.sort((a, b) => b.price - a.price);
+
+            productsGrid.innerHTML = list.map(p => {
+                const curSize = selectedSizes[p.id] || p.sizes[0];
+                return `
+                    <article class="card">
+                        <div class="card-media">
+                            <img src="${p.img}" alt="${p.name}" loading="lazy">
+                            <span class="badge">${p.badge}</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-cat">${p.category}</div>
+                            <h3 class="card-title">${p.name}</h3>
+                            <div class="sizes">
+                                ${p.sizes.map(s => `
+                                    <button class="size-btn ${s === curSize ? 'active' : ''}"
+                                            onclick="pickSize(${p.id}, ${s})">${s}</button>
+                                `).join('')}
+                            </div>
+                            <div class="card-footer">
+                                <span class="price">${formatPrice(p.price)}</span>
+                                <button class="add-btn" onclick="addToCart(${p.id})">
+                                    <i class="fa-solid fa-plus"></i> Savatga
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('') || `<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:40px;">Model topilmadi.</p>`;
+        }
+
+        window.pickSize = (id, size) => {
+            selectedSizes[id] = size;
+            renderProducts();
+        };
+
+        window.addToCart = (id) => {
+            const p = PRODUCTS.find(x => x.id === id);
+            const size = selectedSizes[id] || p.sizes[0];
+            const found = cart.find(i => i.id === id && i.size === size);
+            if (found) found.qty++;
+            else cart.push({ id: p.id, name: p.name, price: p.price, img: p.img, size, qty: 1 });
+            saveCart();
+            renderCart();
+            showToast(`${p.name} (${size}) savatchaga qo'shildi`);
+        };
+
+        window.changeQty = (idx, delta) => {
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            saveCart();
+            renderCart();
+        };
+
+        function renderCart() {
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            const totalSum = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            cartBadge.textContent = totalQty;
+            cartTotal.textContent = formatPrice(totalSum);
+
+            if (!cart.length) {
+                cartBody.innerHTML = `<p style="text-align:center;color:#64748b;margin-top:40px;">Savatchangiz bo'sh</p>`;
+                return;
+            }
+            cartBody.innerHTML = cart.map((item, idx) => `
+                <div class="cart-item">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div>
+                        <h4>${item.name}</h4>
+                        <p>O'lcham: ${item.size} • ${formatPrice(item.price)}</p>
+                        <div class="qty-row">
+                            <div class="qty-ctrl">
+                                <button onclick="changeQty(${idx}, -1)">−</button>
+                                <span>${item.qty}</span>
+                                <button onclick="changeQty(${idx}, 1)">+</button>
+                            </div>
+                            <button onclick="changeQty(${idx}, -999)" style="color:#ef4444;">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('filterTabs').addEventListener('click', e => {
+            const btn = e.target.closest('.tab-btn');
+            if (!btn) return;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCategory = btn.dataset.cat;
+            renderProducts();
+        });
+
+        document.getElementById('searchInput').addEventListener('input', e => {
+            searchQuery = e.target.value;
+            renderProducts();
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', e => {
+            sortMode = e.target.value;
+            renderProducts();
+        });
+
+        const toggleCart = open => {
+            overlay.classList.toggle('open', open);
+            cartDrawer.classList.toggle('open', open);
+        };
+        document.getElementById('openCartBtn').onclick = () => toggleCart(true);
+        document.getElementById('closeCartBtn').onclick = () => toggleCart(false);
+        overlay.onclick = () => toggleCart(false);
+
+        document.getElementById('checkoutBtn').onclick = () => {
+            if (!cart.length) return showToast("Savatchangiz bo'sh!");
+            showToast("Buyurtmangiz qabul qilindi!");
+            cart = [];
+            saveCart();
+            renderCart();
+            toggleCart(false);
+        };
+
+        renderProducts();
+        renderCart();
+    </script>
+</body>
+</html>
